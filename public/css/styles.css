@@ -144,6 +144,99 @@ li {
     color: #444444;
 }
 
+/* Forms and feedback */
+.data-form {
+    display: grid;
+    gap: 10px;
+    max-width: 650px;
+}
+
+.data-form label,
+.data-form legend {
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+.data-form input,
+.data-form textarea,
+.data-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #8795a1;
+    border-radius: 4px;
+    font: inherit;
+}
+
+.data-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.data-form input:focus-visible,
+.data-form textarea:focus-visible,
+.data-form select:focus-visible,
+.data-form button:focus-visible,
+.button-link:focus-visible {
+    outline: 3px solid #f4b942;
+    outline-offset: 2px;
+}
+
+.data-form fieldset {
+    display: grid;
+    gap: 8px;
+    padding: 15px;
+    border: 1px solid #8795a1;
+    border-radius: 4px;
+}
+
+.data-form .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: normal;
+}
+
+.data-form .checkbox-label input {
+    width: auto;
+}
+
+.data-form button,
+.button-link {
+    display: inline-block;
+    width: fit-content;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 4px;
+    background: #1f3a5f;
+    color: #ffffff;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.data-form button:hover,
+.button-link:hover {
+    background: #123b59;
+    color: #ffffff;
+}
+
+.form-error {
+    padding: 10px 14px;
+    border-left: 4px solid #a12622;
+    background: #fff0ef;
+    color: #7a1b18;
+}
+
+.flash-message {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    padding: 10px 14px;
+    border-left: 4px solid #26734d;
+    background: #eaf6ef;
+    color: #174b31;
+}
+
 /* Footer */
 footer {
     background-color: #1f3a5f;

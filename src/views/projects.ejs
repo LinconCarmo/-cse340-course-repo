@@ -3,9 +3,10 @@
 <main>
     <h1><%= title %></h1>
 
-    <h2>Our Upcoming Service Projects</h2>
+    <h2>Service Projects</h2>
 
-    <p>Explore the service projects available in our community.</p>
+    <p>Explore and manage the service projects available in our community.</p>
+    <p><a class="button-link" href="/new-project">Create New Project</a></p>
 
     <div class="projects-list">
         <% projects.forEach(project => { %>
@@ -22,6 +23,7 @@
                     </a>
                 </p>
                 <p>Date: <%= new Date(project.project_date).toLocaleDateString('en-US', { timeZone: 'UTC' }) %></p>
+                <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
             </article>
         <% }); %>
     </div>

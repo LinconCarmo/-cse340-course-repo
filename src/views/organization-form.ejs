@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+<main>
+    <h1><%= title %></h1>
+
+    <% if (error) { %>
+        <p class="form-error" role="alert"><%= error %></p>
+    <% } %>
+
+    <form action="<%= formAction %>" method="POST" class="data-form">
+        <label for="name">Organization name</label>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            value="<%= organization.name || '' %>"
+            maxlength="100"
+            required
+        >
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" required><%= organization.description || '' %></textarea>
+
+        <label for="contact_email">Contact email</label>
+        <input
+            type="email"
+            id="contact_email"
+            name="contact_email"
+            value="<%= organization.contact_email || '' %>"
+            maxlength="255"
+            required
+        >
+
+        <label for="logo_filename">Organization logo</label>
+        <select id="logo_filename" name="logo_filename" required>
+            <option value="">Choose a logo</option>
+            <% organizationLogos.forEach(logo => { %>
+                <option
+                    value="<%= logo %>"
+                    <%= organization.logo_filename === logo ? 'selected' : '' %>
+                ><%= logo.replace('-logo.png', '') %></option>
+            <% }); %>
+        </select>
+
+        <button type="submit">Save Organization</button>
+    </form>
+</main>
+
+<%- include('partials/footer') %>

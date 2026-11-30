@@ -20,3 +20,6 @@
             </ul>
         </nav>
     </header>
+    <% if (flash) { %>
+        <p class="flash-message" role="status"><%= flash %></p>
+    <% } %>

@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<main>
+    <h1><%= title %></h1>
+
+    <% if (error) { %>
+        <p class="form-error" role="alert"><%= error %></p>
+    <% } %>
+
+    <form action="<%= formAction %>" method="POST" class="data-form">
+        <label for="name">Category name</label>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            value="<%= category.name || '' %>"
+            maxlength="100"
+            required
+        >
+
+        <button type="submit">Save Category</button>
+    </form>
+</main>
+
+<%- include('partials/footer') %>
