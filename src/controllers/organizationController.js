@@ -6,13 +6,9 @@ import {
     updateOrganization
 } from '../models/organizations.js';
 
-const organizationLogos = [
-    'brightfuture-logo.png',
-    'greenharvest-logo.png',
-    'unityserve-logo.png'
-];
+const DEFAULT_ORGANIZATION_LOGO = 'placeholder-logo.png';
 
-const validateOrganization = (organization) => {
+const validateOrganization = (organization, editing = false) => {
     if (!organization.name || organization.name.length < 3 || organization.name.length > 100) {
         return 'Organization name must be between 3 and 100 characters.';
     }
@@ -26,18 +22,23 @@ const validateOrganization = (organization) => {
     ) {
         return 'Enter a valid contact email address.';
     }
-    if (!organizationLogos.includes(organization.logo_filename)) {
-        return 'Choose a valid organization logo.';
+    if (
+        editing &&
+        !/^[A-Za-z0-9][A-Za-z0-9_.-]*\.(png|jpe?g|gif|webp)$/i.test(organization.logo_filename)
+    ) {
+        return 'Enter a valid image filename.';
     }
 
     return null;
 };
 
-const organizationFormValues = (body) => ({
+const organizationFormValues = (body, editing = false) => ({
     name: (body.name || '').trim(),
     description: (body.description || '').trim(),
     contact_email: (body.contact_email || '').trim(),
-    logo_filename: body.logo_filename || ''
+    logo_filename: editing
+        ? (body.logo_filename || '').trim()
+        : DEFAULT_ORGANIZATION_LOGO
 });
 
 const buildOrganizations = async (req, res, next) => {
@@ -84,8 +85,7 @@ const buildNewOrganization = (req, res) => {
         title: 'Create Organization',
         organization: {},
         formAction: '/new-organization',
-        error: null,
-        organizationLogos
+        error: null
     });
 };
 
@@ -98,8 +98,7 @@ const createOrganizationHandler = async (req, res, next) => {
             title: 'Create Organization',
             organization,
             formAction: '/new-organization',
-            error,
-            organizationLogos
+            error
         });
     }
 
@@ -128,8 +127,7 @@ const buildEditOrganization = async (req, res, next) => {
             title: 'Edit Organization',
             organization,
             formAction: `/edit-organization/${organizationId}`,
-            error: null,
-            organizationLogos
+            error: null
         });
     } catch (error) {
         next(error);
@@ -143,18 +141,17 @@ const updateOrganizationHandler = async (req, res, next) => {
     }
 
     const organization = {
-        ...organizationFormValues(req.body),
+        ...organizationFormValues(req.body, true),
         organization_id: organizationId
     };
-    const error = validateOrganization(organization);
+    const error = validateOrganization(organization, true);
 
     if (error) {
         return res.status(400).render('organization-form', {
             title: 'Edit Organization',
             organization,
             formAction: `/edit-organization/${organizationId}`,
-            error,
-            organizationLogos
+            error
         });
     }
 

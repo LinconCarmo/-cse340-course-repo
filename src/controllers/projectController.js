@@ -18,6 +18,9 @@ const validateProject = (project) => {
     if (!project.description) {
         return 'Description is required.';
     }
+    if (!project.location || project.location.length > 255) {
+        return 'Project location is required and must be 255 characters or fewer.';
+    }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(project.project_date)) {
         return 'Enter a valid project date.';
     }
@@ -35,6 +38,7 @@ const validateProject = (project) => {
 const projectFormValues = (body) => ({
     name: (body.name || '').trim(),
     description: (body.description || '').trim(),
+    location: (body.location || '').trim(),
     project_date: body.project_date || '',
     organization_id: Number(body.organization_id)
 });

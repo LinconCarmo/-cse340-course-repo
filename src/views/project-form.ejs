@@ -21,6 +21,16 @@
         <label for="description">Description</label>
         <textarea id="description" name="description" required><%= project.description || '' %></textarea>
 
+        <label for="location">Location</label>
+        <input
+            type="text"
+            id="location"
+            name="location"
+            value="<%= project.location || '' %>"
+            maxlength="255"
+            required
+        >
+
         <label for="project_date">Project date</label>
         <input
             type="date"

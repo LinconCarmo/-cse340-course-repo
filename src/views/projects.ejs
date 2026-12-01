@@ -23,6 +23,7 @@
                     </a>
                 </p>
                 <p>Date: <%= new Date(project.project_date).toLocaleDateString('en-US', { timeZone: 'UTC' }) %></p>
+                <p>Location: <%= project.location %></p>
                 <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
             </article>
         <% }); %>

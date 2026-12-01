@@ -18,8 +18,12 @@ CREATE TABLE IF NOT EXISTS public.project (
         REFERENCES public.organization (organization_id) ON DELETE CASCADE,
     name VARCHAR(150) NOT NULL UNIQUE,
     description TEXT NOT NULL,
+    location VARCHAR(255) NOT NULL DEFAULT 'To be determined',
     project_date DATE NOT NULL DEFAULT CURRENT_DATE
 );
+
+ALTER TABLE public.project
+    ADD COLUMN IF NOT EXISTS location VARCHAR(255) NOT NULL DEFAULT 'To be determined';
 
 ALTER TABLE public.project
     ADD COLUMN IF NOT EXISTS project_date DATE NOT NULL DEFAULT CURRENT_DATE;

@@ -31,16 +31,18 @@
             required
         >
 
-        <label for="logo_filename">Organization logo</label>
-        <select id="logo_filename" name="logo_filename" required>
-            <option value="">Choose a logo</option>
-            <% organizationLogos.forEach(logo => { %>
-                <option
-                    value="<%= logo %>"
-                    <%= organization.logo_filename === logo ? 'selected' : '' %>
-                ><%= logo.replace('-logo.png', '') %></option>
-            <% }); %>
-        </select>
+        <% if (organization.organization_id) { %>
+            <label for="logo_filename">Logo image filename</label>
+            <input
+                type="text"
+                id="logo_filename"
+                name="logo_filename"
+                value="<%= organization.logo_filename || '' %>"
+                maxlength="255"
+                pattern="[A-Za-z0-9][A-Za-z0-9_.-]*\.(png|jpe?g|gif|webp)"
+                required
+            >
+        <% } %>
 
         <button type="submit">Save Organization</button>
     </form>
