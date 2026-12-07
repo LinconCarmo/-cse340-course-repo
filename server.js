@@ -33,6 +33,7 @@ app.use(session({
 }));
 app.use((req, res, next) => {
     res.locals.flash = req.session.flash || null;
+    res.locals.currentUser = req.session.account || null;
     delete req.session.flash;
     req.flash = (message) => {
         req.session.flash = message;

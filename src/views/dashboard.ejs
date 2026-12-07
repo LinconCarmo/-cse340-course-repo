@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+
+<main>
+    <h1><%= title %></h1>
+    <p>Welcome, <%= account.account_firstname %>.</p>
+    <p>You are signed in as <strong><%= account.account_type %></strong>.</p>
+
+    <% if (account.account_type === 'Admin') { %>
+        <h2>Administration</h2>
+        <ul>
+            <li><a href="/users">View registered users</a></li>
+            <li><a href="/new-organization">Create an organization</a></li>
+            <li><a href="/new-project">Create a service project</a></li>
+            <li><a href="/new-category">Create a category</a></li>
+        </ul>
+    <% } %>
+</main>
+
+<%- include('partials/footer') %>

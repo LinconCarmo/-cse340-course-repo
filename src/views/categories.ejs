@@ -6,7 +6,9 @@
     <h2>Service Categories</h2>
 
     <p>Discover the different types of service opportunities.</p>
-    <p><a class="button-link" href="/new-category">Create New Category</a></p>
+    <% if (currentUser && currentUser.account_type === 'Admin') { %>
+        <p><a class="button-link" href="/new-category">Create New Category</a></p>
+    <% } %>
 
     <ul>
         <% categories.forEach(category => { %>
@@ -14,7 +16,9 @@
                 <a href="/category/<%= category.category_id %>">
                     <%= category.name %>
                 </a>
-                — <a href="/edit-category/<%= category.category_id %>">Edit</a>
+                <% if (currentUser && currentUser.account_type === 'Admin') { %>
+                    — <a href="/edit-category/<%= category.category_id %>">Edit</a>
+                <% } %>
             </li>
         <% }); %>
     </ul>

@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+
+<main>
+    <h1><%= title %></h1>
+
+    <% if (error) { %>
+        <p class="form-error" role="alert"><%= error %></p>
+    <% } %>
+
+    <form action="/register" method="POST" class="data-form">
+        <label for="firstname">First name</label>
+        <input
+            type="text"
+            id="firstname"
+            name="firstname"
+            value="<%= account.account_firstname || '' %>"
+            maxlength="50"
+            autocomplete="given-name"
+            required
+        >
+
+        <label for="lastname">Last name</label>
+        <input
+            type="text"
+            id="lastname"
+            name="lastname"
+            value="<%= account.account_lastname || '' %>"
+            maxlength="50"
+            autocomplete="family-name"
+            required
+        >
+
+        <label for="email">Email</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            value="<%= account.account_email || '' %>"
+            maxlength="255"
+            autocomplete="username"
+            required
+        >
+
+        <label for="password">Password (at least 8 characters)</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            minlength="8"
+            maxlength="72"
+            autocomplete="new-password"
+            required
+        >
+
+        <button type="submit">Create Account</button>
+    </form>
+</main>
+
+<%- include('partials/footer') %>

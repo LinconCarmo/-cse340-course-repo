@@ -2,7 +2,9 @@
 
 <main>
     <h1><%= category.name %></h1>
-    <p><a class="button-link" href="/edit-category/<%= category.category_id %>">Edit Category</a></p>
+    <% if (currentUser && currentUser.account_type === 'Admin') { %>
+        <p><a class="button-link" href="/edit-category/<%= category.category_id %>">Edit Category</a></p>
+    <% } %>
 
     <h2>Service Projects</h2>
     <% if (projects.length) { %>

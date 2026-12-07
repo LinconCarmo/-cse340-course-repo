@@ -40,6 +40,30 @@ nav a:hover {
     color: #f4b942;
 }
 
+.nav-form {
+    display: inline;
+}
+
+.nav-form button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font: inherit;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.nav-form button:hover {
+    color: #f4b942;
+}
+
+.nav-form button:focus-visible {
+    outline: 3px solid #f4b942;
+    outline-offset: 3px;
+}
+
 a {
     color: #1f5b87;
 }
@@ -235,6 +259,27 @@ li {
     border-left: 4px solid #26734d;
     background: #eaf6ef;
     color: #174b31;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid #d5dce2;
+    text-align: left;
+}
+
+th {
+    background: #e7f0f5;
+    color: #1f3a5f;
 }
 
 /* Footer */

@@ -2,10 +2,12 @@
 
 <main>
     <h1><%= project.name %></h1>
-    <p>
-        <a class="button-link" href="/edit-project/<%= project.project_id %>">Edit Project</a>
-        <a class="button-link" href="/project/<%= project.project_id %>/assign-categories">Assign Categories</a>
-    </p>
+    <% if (currentUser && currentUser.account_type === 'Admin') { %>
+        <p>
+            <a class="button-link" href="/edit-project/<%= project.project_id %>">Edit Project</a>
+            <a class="button-link" href="/project/<%= project.project_id %>/assign-categories">Assign Categories</a>
+        </p>
+    <% } %>
 
     <p><%= project.description %></p>
     <p>Location: <%= project.location %></p>
