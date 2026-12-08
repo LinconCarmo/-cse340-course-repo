@@ -16,7 +16,9 @@ import {
     buildEditProject,
     updateProjectHandler,
     buildAssignCategories,
-    updateAssignedCategories
+    updateAssignedCategories,
+    volunteerForProject,
+    removeVolunteer
 } from '../controllers/projectController.js';
 import {
     buildCategories,
@@ -61,6 +63,8 @@ router.get('/edit-project/:id', requireLogin, requireRole('Admin'), buildEditPro
 router.post('/edit-project/:id', requireLogin, requireRole('Admin'), updateProjectHandler);
 router.get('/project/:id/assign-categories', requireLogin, requireRole('Admin'), buildAssignCategories);
 router.post('/project/:id/assign-categories', requireLogin, requireRole('Admin'), updateAssignedCategories);
+router.get('/project/:id/volunteer', requireLogin, volunteerForProject);
+router.get('/project/:id/remove-volunteer', requireLogin, removeVolunteer);
 router.get('/project/:id', buildProjectDetail);
 router.get('/categories', buildCategories);
 router.get('/new-category', requireLogin, requireRole('Admin'), buildNewCategory);

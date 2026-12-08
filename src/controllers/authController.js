@@ -4,6 +4,7 @@ import {
     getAccountByEmail,
     getAllAccounts
 } from '../models/accounts.js';
+import { getVolunteerProjectsByAccountId } from '../models/projects.js';
 
 const buildLogin = (req, res) => {
     res.render('login', {
@@ -115,11 +116,19 @@ const logout = (req, res, next) => {
     });
 };
 
-const buildDashboard = (req, res) => {
-    res.render('dashboard', {
-        title: 'Dashboard',
-        account: req.session.account
-    });
+const buildDashboard = async (req, res, next) => {
+    try {
+        const volunteerProjects = await getVolunteerProjectsByAccountId(
+            req.session.account.account_id
+        );
+        res.render('dashboard', {
+            title: 'Dashboard',
+            account: req.session.account,
+            volunteerProjects
+        });
+    } catch (error) {
+        next(error);
+    }
 };
 
 const buildUsers = async (req, res, next) => {

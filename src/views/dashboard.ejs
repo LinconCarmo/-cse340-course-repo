@@ -5,6 +5,22 @@
     <p>Welcome, <%= account.account_firstname %>.</p>
     <p>You are signed in as <strong><%= account.account_type %></strong>.</p>
 
+    <h2>Your Volunteer Projects</h2>
+    <% if (volunteerProjects.length) { %>
+        <ul>
+            <% volunteerProjects.forEach(project => { %>
+                <li>
+                    <a href="/project/<%= project.project_id %>"><%= project.name %></a>
+                    — <%= project.organization_name %>
+                    (<%= new Date(project.project_date).toLocaleDateString('en-US', { timeZone: 'UTC' }) %>)
+                    — <a href="/project/<%= project.project_id %>/remove-volunteer">Remove me</a>
+                </li>
+            <% }); %>
+        </ul>
+    <% } else { %>
+        <p>You have not signed up to volunteer for any projects yet.</p>
+    <% } %>
+
     <% if (account.account_type === 'Admin') { %>
         <h2>Administration</h2>
         <ul>

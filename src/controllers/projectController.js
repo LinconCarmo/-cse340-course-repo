@@ -3,7 +3,10 @@ import {
     getProjectById,
     getCategoriesByProjectId,
     createProject,
-    updateProject
+    updateProject,
+    getVolunteerProjectsByAccountId,
+    addVolunteerToProject,
+    removeVolunteerFromProject
 } from '../models/projects.js';
 import { getAllOrganizations } from '../models/organizations.js';
 import {
@@ -76,12 +79,58 @@ const buildProjectDetail = async (req, res, next) => {
         }
 
         const categories = await getCategoriesByProjectId(projectId);
+        const volunteerProjects = req.session.account
+            ? await getVolunteerProjectsByAccountId(req.session.account.account_id)
+            : [];
 
         res.render('project', {
             title: project.name,
             project,
-            categories
+            categories,
+            isVolunteer: volunteerProjects.some(
+                (volunteerProject) => volunteerProject.project_id === projectId
+            )
         });
+    } catch (error) {
+        next(error);
+    }
+};
+
+const volunteerForProject = async (req, res, next) => {
+    const projectId = Number(req.params.id);
+    if (!Number.isInteger(projectId) || projectId < 1) {
+        return res.status(404).render('404', { title: 'Page Not Found' });
+    }
+
+    try {
+        const project = await getProjectById(projectId);
+        if (!project) {
+            return res.status(404).render('404', { title: 'Page Not Found' });
+        }
+
+        await addVolunteerToProject(req.session.account.account_id, projectId);
+        req.flash('You are signed up to volunteer for this project.');
+        res.redirect(`/project/${projectId}`);
+    } catch (error) {
+        next(error);
+    }
+};
+
+const removeVolunteer = async (req, res, next) => {
+    const projectId = Number(req.params.id);
+    if (!Number.isInteger(projectId) || projectId < 1) {
+        return res.status(404).render('404', { title: 'Page Not Found' });
+    }
+
+    try {
+        const project = await getProjectById(projectId);
+        if (!project) {
+            return res.status(404).render('404', { title: 'Page Not Found' });
+        }
+
+        await removeVolunteerFromProject(req.session.account.account_id, projectId);
+        req.flash('You are no longer volunteering for this project.');
+        res.redirect(`/project/${projectId}`);
     } catch (error) {
         next(error);
     }
@@ -266,5 +315,7 @@ export {
     buildEditProject,
     updateProjectHandler,
     buildAssignCategories,
-    updateAssignedCategories
+    updateAssignedCategories,
+    volunteerForProject,
+    removeVolunteer
 };
